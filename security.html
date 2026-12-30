@@ -8,7 +8,7 @@
 <meta property="og:title" content="정우성 | 보안 프로젝트">
 <meta property="og:description" content="전기차 충전 인프라 관제, 리눅스 보안 조치 자동화, 교육용 인트라넷 보안 진단 사례와 시연 영상.">
 <meta property="og:image" content="https://woorung222.github.io/sw_project_6.jpg">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <link rel="icon" href="data:,">
 </head>
 <body class="security">
@@ -20,23 +20,37 @@
 <main id="main" class="wrap">
 <section class="lead"><div class="label">02  /  SECURITY</div><h1>보안 프로젝트</h1><p>현대오토에버 모빌리티 SW 스쿨 3기 IT보안 과정<br>팀 프로젝트 3건 · 2025.12 – 2026.06</p></section><nav class="sub" aria-label="사례 바로가기"><a href="#aegis">전기차 충전 관제</a><a href="#linux">리눅스 보안 자동화</a><a href="#intranet">인트라넷 보안 진단</a></nav>
 <article id="aegis"><aside><div class="label">01 / AEGIS</div><h2>전기차 충전 인프라 <br>위협 탐지·자동 대응</h2><p class="tags">2026.03 · PM<br>AWS IoT Core · Lambda · Python · Terraform</p></aside><div class="work">
-<h3>위협 시나리오 6종의 대응 조건 설계</h3>
-<p>충전기와 관제 모듈 사이의 메시지 형식을 통일하고, Python 시뮬레이터에서 정상 충전과 이상 상황을 재현해 조건별 자동 대응 검증</p>
+<h3>위협 시나리오 6종의 탐지·대응 조건 설계</h3>
+<div class="assignment"><strong>담당 역할</strong><p>PM으로 팀 일정과 산출물을 조율하고 AWS 아키텍처 설계 담당. 충전기 동작을 재현하는 Python 시뮬레이터와 이벤트별 조치를 실행하는 Lambda 함수 개발</p></div>
 <figure><video controls playsinline preload="none" poster="aegis.jpg" aria-label="전기차 충전 보안 관제 시연 영상" src="aegis.mp4"></video><figcaption><a class="external" target="_blank" rel="noopener noreferrer" href="aegis.mp4">시연 영상 새 창에서 재생 <span aria-hidden="true">↗</span></a><a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/sung0810/cloud-ev-security">GitHub 저장소 <span aria-hidden="true">↗</span></a></figcaption></figure>
-<dl><div><dt>연동 문제</dt><dd>팀원별로 다른 메시지 구조를 맞추기 위해 충전기 식별자와 발생 시각을 MQTT 공통 필드로 정의. 이벤트별 추가 정보는 별도 구분</dd></div><div><dt>대응 검증</dt><dd>충전 종료 후에도 잠금 상태가 유지되는 상황을 재현하고 이상 상태 감지 이후 대응 여부를 관제 화면에서 확인</dd></div><div><dt>담당 범위</dt><dd>PM으로 일정·산출물 조율, Terraform 인프라 구성, Python 시뮬레이터와 Lambda 대응 로직 구현 및 대시보드 공동 개발</dd></div></dl>
+<dl>
+<div><dt>메시지 설계</dt><dd>시뮬레이터와 탐지 모듈의 메시지 형식 차이를 해결하기 위해 충전기 식별자와 발생 시각을 MQTT 공통 항목으로 정의. 이벤트별 추가 데이터는 별도로 구분</dd></div>
+<div><dt>대응 로직</dt><dd>MITRE ATT&amp;CK을 참고해 위협 유형별 대응 조건을 정하고, 조건에 따라 기기 격리·인증서 상태 변경·운영자 알림을 구분해 실행하도록 구현</dd></div>
+<div><dt>인프라 구성</dt><dd>IoT 기기 연결, 탐지 이벤트 전달, 대응 함수, 모니터링을 Terraform 모듈로 나눠 반복 배포할 수 있도록 구성</dd></div>
+<div><dt>시연·검증</dt><dd>충전이 끝난 뒤에도 잠금이 풀리지 않는 상황을 시뮬레이터로 재현. 팀원들과 함께 개발한 관제 화면에서 충전기 상태와 자동 대응 결과 확인</dd></div>
+</dl>
 <details><summary>충전기 메시지와 AWS 탐지 이벤트의 처리 경로</summary><dl><div><dt>충전기</dt><dd>시뮬레이터에서 생성한 메시지를 MQTT로 AWS IoT Core에 전달하고 충전 상태 변화 확인</dd></div><div><dt>클라우드</dt><dd>GuardDuty 탐지 결과를 EventBridge로 전달해 Lambda에서 대응 조건 확인. DynamoDB에 처리 이력을 저장하고 Slack 알림 연동</dd></div></dl></details>
 </div></article>
 <article id="linux"><aside><div class="label">02 / LINUX</div><h2>리눅스 보안 점검과 <br>조치 자동화</h2><p class="tags">2026.02 · DB 설계 및 자동화 구현<br>Ansible · Bash · PostgreSQL · Streamlit</p></aside><div class="work">
-<h3>운영체제별 점검 스크립트 134개 통합 연동</h3>
-<p>팀에서 Rocky Linux와 Ubuntu용 점검 스크립트를 각각 67개씩 연동. 명령 실행 성공 여부와 조치 후 보안 설정의 적합 여부를 구분해 재점검 결과를 추적할 수 있는 구조 구현</p>
+<h3>점검 결과 저장부터 재점검 보고서까지 자동화</h3>
+<div class="assignment"><strong>담당 역할</strong><p>두 운영체제의 진단 결과를 함께 조회할 수 있도록 DB 설계. 결과 수집, Streamlit 대시보드, Excel 보고서 생성 기능을 구현하고 조치 전후의 데이터 흐름을 통합 테스트</p></div>
 <figure><video controls playsinline preload="none" poster="sw_project_6.jpg" aria-label="리눅스 보안 점검 시연 영상" src="sw_project_6.mp4"></video><figcaption><a class="external" target="_blank" rel="noopener noreferrer" href="sw_project_6.mp4">시연 영상 새 창에서 재생 <span aria-hidden="true">↗</span></a><a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/woorung222/sw_project_team6">GitHub 저장소 <span aria-hidden="true">↗</span></a></figcaption></figure>
-<dl><div><dt>대상 선별</dt><dd>ISMS-P 기반 점검 항목 70여 개를 검토해 자동 조치 대상과 운영자 판단이 필요한 항목 구분</dd></div><div><dt>조치 검증</dt><dd>운영체제별 설정 차이를 Bash 스크립트에 반영하고 Ansible로 조치 실행. 명령 종료 코드와 재점검 판정 근거를 분리해 기록</dd></div><div><dt>이력 조회</dt><dd>Watchdog로 JSONL 변경을 감지해 PostgreSQL에 적재. Streamlit에서 조치 전후 판정 조회와 Excel 보고서 생성 기능 구현</dd></div></dl>
+<dl>
+<div><dt>결과 수집</dt><dd>팀이 연동한 점검 스크립트 134개(Rocky Linux 67개, Ubuntu 67개)의 결과를 공통 형식으로 정리. Watchdog로 JSONL 파일 변경을 감지해 PostgreSQL에 자동 저장</dd></div>
+<div><dt>조치 기준</dt><dd>ISMS-P 기반 점검 항목 70여 개를 분석해 자동 조치 대상과 운영자 판단이 필요한 항목 구분. 운영체제별 설정 차이를 Bash에 반영하고 Ansible로 조치 실행</dd></div>
+<div><dt>대시보드</dt><dd>자산별 보안 상태와 조치 이행률을 요약하고 항목별 상세 결과를 조회하는 화면 개발. 개별·일괄 조치 후 같은 화면에서 재점검 결과 확인</dd></div>
+<div><dt>통합 검증</dt><dd>명령이 정상 종료돼도 설정이 기준을 충족하지 못하는 경우를 구분하기 위해 명령 종료 코드와 재점검 판정 근거를 분리해 기록. 조치 이력 조회와 Excel 보고서 출력까지 검증</dd></div>
+</dl>
 </div></article>
 <article id="intranet"><aside><div class="label">03 / WEB SECURITY</div><h2>교육용 인트라넷 <br>보안 진단</h2><p class="tags">2026.04 – 05 · 실습 환경 구성 및 진단<br>AWS · Java · Spring Boot</p></aside><div class="work">
-<h3>진단 항목 21개를 210개 점검 단위로 세분화</h3>
-<p>주요정보통신기반시설 취약점 분석·평가 가이드를 참고해 교육용 인트라넷의 사용자 권한과 기능별 점검 범위 정의</p>
+<h3>진단 기준 21개 항목을 210개 점검 단위로 구체화</h3>
+<div class="assignment"><strong>담당 역할</strong><p>AWS 실습 환경 구성과 Spring Boot 백엔드 API 구현에 참여. 사전 정보가 없는 외부 사용자 관점에서 진단 시나리오를 설계하고 업무 영향과 개선 순서를 결과서로 정리</p></div>
 <figure><video controls playsinline preload="none" poster="pentest.jpg" aria-label="교육용 인트라넷 진단 시연 영상" src="pentest.mp4"></video><figcaption><a class="external" target="_blank" rel="noopener noreferrer" href="pentest.mp4">시연 영상 새 창에서 재생 <span aria-hidden="true">↗</span></a></figcaption></figure>
-<dl><div><dt>환경 구성</dt><dd>AWS 실습 환경 구성과 Spring Boot 백엔드 API 구현에 참여하고 사용자 관점의 블랙박스 진단 시나리오 설계</dd></div><div><dt>점검 설계</dt><dd>전자결재와 급여명세 기능에서 메뉴 접근 권한과 개별 문서 열람 권한을 나누고 사용자별 접근 가능 범위를 기준으로 검증</dd></div><div><dt>결과 정리</dt><dd>발견 사항별 발생 조건과 업무 영향을 기록하고 원인에 따른 개선 순서를 제안한 진단 결과서 작성</dd></div></dl>
+<dl>
+<div><dt>점검표 설계</dt><dd>주요정보통신기반시설 취약점 분석·평가 가이드를 바탕으로 인트라넷 기능과 사용자 권한을 조합해 점검표 작성</dd></div>
+<div><dt>권한 검증</dt><dd>전자결재와 급여명세 기능에서 메뉴에 접근할 수 있는 권한과 개별 문서를 열람할 수 있는 권한을 구분해 사용자별 허용 범위와 실제 동작 비교</dd></div>
+<div><dt>영향 분석</dt><dd>게시판 입력 처리, 문서 접근, 파일 관리 기능에서 확인한 문제를 업무 시나리오별로 정리. 다른 사용자의 권한으로 작업이 처리될 가능성과 문서 노출 범위를 기준으로 개선 우선순위 제안</dd></div>
+</dl>
 </div></article>
 <a class="next" href="gs.html">GS 인증 실무 보기 <span>→</span></a></main>
 <footer class="wrap"><a href="./">정우성 · Portfolio</a><a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/woorung222">GitHub <span aria-hidden="true">↗</span></a><a href="#main">맨 위로 ↑</a></footer>
