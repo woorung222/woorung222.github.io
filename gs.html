@@ -8,7 +8,7 @@
 <meta property="og:title" content="정우성 | GS 인증 시험평가">
 <meta property="og:description" content="13개 기업의 GS 인증 시험평가 15건, 업무 자동화 도구 3종 개발 및 파견직 대표 개선안 발표.">
 <meta property="og:image" content="https://woorung222.github.io/talk.jpg">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <link rel="icon" href="data:,">
 </head>
 <body class="gs">
@@ -24,7 +24,7 @@
 <dl><div><dt>시험 설계</dt><dd>제품설명서와 사용자취급설명서에서 기능별 실행 조건을 추출하고 입력값과 기대 결과를 정의. 주요 기능과 입력 필드의 유효성 검증을 구분해 시험 수행</dd></div><div><dt>결함 관리</dt><dd>재현 조건과 절차, 기대 결과와 실제 동작의 차이를 결함 보고서에 기록해 개발사에 전달. 수정본을 동일 조건에서 재시험해 조치 여부 확인</dd></div><div><dt>성적서 검토</dt><dd>테스트 케이스별 판정 근거를 원자료에서 확인하고, 시험기록과 성적서의 항목명·결과 대조</dd></div></dl>
 <details><summary>공통 증적 5개 항목의 제출 양식 제작·배포</summary><p>제품마다 반복되는 시험환경, 소프트웨어 버전, 권한 설정, 운영 기록 등의 요청을 공통 양식으로 정리. 최초 안내와 제출 자료 검수에 동일한 기준 적용</p><blockquote>제출 예시 　프로그램명과 버전이 함께 표시된 화면 캡처 또는 버전 확인 명령의 출력 결과</blockquote></details>
 </div></article>
-<article id="tools"><aside><div class="label">02 / AUTOMATION</div><h2>평가 도구 3종 <br>단독 개발</h2><p class="tags">개인 작업 시간 기준 · 매크로만 동료 배포</p></aside><div class="work">
+<article id="tools"><aside><div class="label">02 / AUTOMATION</div><h2>평가 도구 3종 <br>단독 개발</h2><p class="tags">개인 작업 시간 기준 · Excel 매크로 동료 배포</p></aside><div class="work">
 <h3>문서평가 1건당 <em>20분 이상 단축</em></h3>
 <p>평가 항목 번호를 일일이 찾아 기준과 대조하던 작업을 Python과 API로 자동화. 항목별 기준을 불러와 점수를 산출하고 보완 의견을 함께 검토하는 도구 개발</p>
 <div class="chart" role="img" aria-label="문서평가 소요 시간 도입 전 30분 이상, 도입 후 10분 이내"><div>도입 전<i></i><b>30분 이상</b></div><div>도입 후<i></i><b>10분 이내</b></div></div>
@@ -38,7 +38,7 @@
 <figure><img src="talk.jpg" alt="클라우드 사양 표기 통일안을 설명하는 정우성"><figcaption>GS 인증 개선안 발표 현장 · 클라우드 사양 표기 사례</figcaption></figure>
 <h3>암호 알고리즘 참조 목록의 정기 검토 제안</h3>
 <p>GS 인증 시험 중 알고리즘 이름만으로는 신규 암호화와 기존 데이터 복호화에 각각 어떤 제한이 있는지 판단하기 어려운 점 발견. 3DES를 사례로 국내외 문서의 적용 대상과 사용 조건 비교</p>
-<dl><div><dt>국외 지침</dt><dd>NIST SP 800-131A Rev. 2 표 1에서 3키 TDEA의 신규 암호화 제한 시점과 기존 암호문 복호화 허용 범위 확인</dd></div><div><dt>국내 문서</dt><dd>국가용 DB 암호화 보호프로파일 V3.1의 FCS_COP.1(2)에서 TSF 데이터 암호화에 적용되는 2키·3키 TDES 제한 확인</dd></div><div><dt>개선 제안</dt><dd>용도와 제품별 적용 범위를 구분해 참조 목록을 정기 점검하고, 새 권고 알고리즘을 검토하는 절차 마련 제안</dd></div></dl>
+<dl><div><dt>국외 지침</dt><dd>NIST SP 800-131A Rev. 2 표 1에서 2024년부터 3키 TDEA로 새 데이터를 암호화하는 용도는 제한하되 기존 암호문의 복호화는 허용하는 조건 확인</dd></div><div><dt>국내 문서</dt><dd>국가용 DB 암호화 보호프로파일 V3.1의 FCS_COP.1(2)에서 TSF 데이터 암호화 시 2키와 3키 TDES 모두 허용하지 않는 조건 확인</dd></div><div><dt>개선 제안</dt><dd>용도와 제품별 적용 범위를 구분해 참조 목록을 정기 점검하고, 새 권고 알고리즘을 검토하는 절차 마련 제안</dd></div></dl>
 <h3>발표 자료 발췌</h3>
 <div class="switch" role="group" aria-label="발표 주제 선택"><button type="button" aria-pressed="true" data-slide="11">암호 알고리즘</button><button type="button" aria-pressed="false" data-slide="5">클라우드 사양</button><button type="button" aria-pressed="false" data-slide="8">AI 모델</button></div>
 <figure class="excerpt" id="slide11" ><a href="proposal-11.png" target="_blank" rel="noopener"><img loading="lazy" src="proposal-11.png" alt="암호 알고리즘 개선안 원본 크게 보기"></a><figcaption>참조 목록의 정기 점검과 신규 알고리즘 검토 절차 마련 · 원본 11쪽</figcaption></figure><figure class="excerpt" id="slide5" hidden><a href="proposal-5.png" target="_blank" rel="noopener"><img loading="lazy" src="proposal-5.png" alt="클라우드 사양 개선안 원본 크게 보기"></a><figcaption>vCPU와 인스턴스 등 용어·단위 정의 및 표기 양식 통일 · 원본 5쪽</figcaption></figure><figure class="excerpt" id="slide8" hidden><a href="proposal-8.png" target="_blank" rel="noopener"><img loading="lazy" src="proposal-8.png" alt="AI 모델 개선안 원본 크게 보기"></a><figcaption>모델명·버전·출처와 제약사항을 명시하는 항목 신설 · 원본 8쪽</figcaption></figure>
