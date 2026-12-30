@@ -8,7 +8,7 @@
 <meta property="og:title" content="정우성 | GS 인증 시험평가">
 <meta property="og:description" content="13개 기업의 GS 인증 시험평가 15건, 업무 자동화 도구 3종 개발 및 파견직 대표 개선안 발표.">
 <meta property="og:image" content="https://woorung222.github.io/talk.jpg">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 <link rel="icon" href="data:,">
 </head>
 <body class="gs">
@@ -37,14 +37,14 @@
 <h3>문서평가 1건당 <em>20분 이상 단축</em></h3>
 <p>수작업으로 항목 번호를 찾아 기준과 대조하던 과정을 Python과 API로 자동화. 평가 기준과 산출 점수, 보완 의견을 한 화면에 표시하는 개인용 문서 검토 도구 개발</p>
 <div class="chart" role="img" aria-label="문서평가 소요 시간 도입 전 30분 이상, 도입 후 10분 이내"><div>도입 전<i></i><b>30분 이상</b></div><div>도입 후<i></i><b>10분 이내</b></div></div>
-<h3>Excel 매크로로 점수 계산 시간 <em>3분의 2 이상 단축</em></h3>
-<p>여러 시험 파일의 평가값(1, 0, N/A)을 읽어 집계표의 해당 위치에 자동 입력하고 항목별 점수 계산. 미입력·중복 기록을 별도 표시하고 샘플 데이터로 결과 검증 후 동료에게 배포</p>
-<section class="sheet" aria-label="엑셀 집계 예시">
-<div class="sheetTop"><strong>평가값 자동 배치</strong><span>가상 데이터</span></div>
-<div class="tables">
-<table><caption>원본 파일 2개</caption><thead><tr><th>파일</th><th>항목</th><th>값</th></tr></thead><tbody id="inputRows"></tbody></table>
-<table><caption>항목별 집계표</caption><thead><tr><th>항목</th><th>값</th><th>상태</th></tr></thead><tbody id="mapped"></tbody></table>
-</div><div class="sheetFoot"><button id="map" type="button">자동 배치 실행</button><output id="out" aria-live="polite">실제 시험자료와 평가 산식은 비공개</output></div></section>
+<h3>Excel VBA로 점수 집계 시간 <em>3분의 2 이상 단축</em></h3>
+<p>시험 기록지 8개에 흩어진 테스트 케이스별 평가 결과를 55개 시험 항목으로 분류하고, 품질특성별 점수까지 한 번에 계산하는 매크로 개발</p>
+<dl>
+<div><dt>항목 분류</dt><dd>여러 파일을 한 번에 선택하면 시트의 항목 코드와 집계표의 열 제목을 대조해 평가값(1, 0, N/A)을 해당 열에 자동 입력. 파일명과 선택 순서에 관계없이 처리</dd></div>
+<div><dt>집계 전 검증</dt><dd>시트 누락·중복이나 미입력 점수가 있으면 집계를 중단하고 해당 위치를 안내. 여러 행에 걸쳐 병합된 평가 결과는 한 번만 집계</dd></div>
+<div><dt>점수 산출</dt><dd>집계표에 입력한 평가값을 항목별 계산식과 연동해 기능적합성·성능효율성·보안성 등 8개 품질특성별 점수를 산출하고 성적서에 자동 반영</dd></div>
+<div><dt>검증·배포</dt><dd>집계표를 갱신하기 전 기존 파일을 자동 백업하도록 구현. 샘플 기록으로 계산 결과를 검증한 뒤 동료에게 배포</dd></div>
+</dl>
 <h3>평가 기준 확인용 대시보드 개발</h3>
 <p>공통 기준이 담긴 템플릿을 자동으로 불러오고 제품별 적용 항목을 수정한 뒤, 대시보드에서 기준과 점검 대상을 한눈에 확인하도록 구성</p>
 </div></article>
@@ -65,4 +65,4 @@
 <p>새 초안 배포 시 이전 판과 비교하고 회의록과 의견 처리 자료에서 변경 배경 확인. 논의 중인 쟁점과 초안에 반영된 내용을 구분해 사내 검토용 국문 요약 작성</p></div></article>
 <a class="next" href="security.html">보안 프로젝트 보기 <span>→</span></a></main>
 <footer class="wrap"><a href="./">정우성 · Portfolio</a><a class="external" target="_blank" rel="noopener noreferrer" href="https://github.com/woorung222">GitHub <span aria-hidden="true">↗</span></a><a href="#main">맨 위로 ↑</a></footer>
-<script src="site.js?v=5" defer></script></body></html>
+<script src="site.js?v=6" defer></script></body></html>
