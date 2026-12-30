@@ -6,6 +6,7 @@ if(viewer){
    e.preventDefault();
    img.alt=a.dataset.caption;
    img.src=a.href;
+   viewer.querySelector('a').href=a.href;
    viewer.querySelector('strong').textContent=img.alt;
    viewer.showModal();
  }));
@@ -36,10 +37,25 @@ if(map){
 document.querySelectorAll('video').forEach(v=>{
  const controls=[...v.closest('article').querySelectorAll('[data-time]')];
  v.addEventListener('play',()=>document.querySelectorAll('video').forEach(other=>{if(v!==other)other.pause()}));
- controls.forEach(btn=>btn.addEventListener('click',async()=>{
-   v.currentTime=Number(btn.dataset.time);
+ const tip=v.closest('figure').querySelector('.trouble');
+ let request=0;
+ const fallback=link=>{
+   tip.querySelector('a').href=link;
+   tip.hidden=false;
+ };
+ v.addEventListener('error',()=>fallback(v.src));
+ v.addEventListener('playing',()=>{tip.hidden=true});
+ controls.forEach(btn=>btn.addEventListener('click',async e=>{
+   if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();
+   const current=++request;
    v.scrollIntoView({block:'center'});
-   try {await v.play()}catch{v.focus()}
+   try{
+     v.currentTime=Number(btn.dataset.time);
+     await v.play();
+   }catch{
+     if(current===request)fallback(btn.href);
+   }
  }));
  v.addEventListener('timeupdate',()=>{
   const current=controls.filter(b=>v.currentTime>=Number(b.dataset.time) && v.currentTime<Number(b.dataset.time)+8).at(-1);
